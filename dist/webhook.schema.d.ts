@@ -4,6 +4,11 @@ export declare const RmmWebhookClassSchema: z.ZodEnum<{
     agent: "agent";
 }>;
 export type RmmWebhookClass = z.infer<typeof RmmWebhookClassSchema>;
+export declare const RmmWebhookTypeSchema: z.ZodEnum<{
+    new: "new";
+    change: "change";
+}>;
+export type RmmWebhookType = z.infer<typeof RmmWebhookTypeSchema>;
 export declare const RmmWebhookRequestSchema: z.ZodObject<{
     tenant_id: z.ZodUUID;
     ref_id: z.ZodUUID;
@@ -12,6 +17,10 @@ export declare const RmmWebhookRequestSchema: z.ZodObject<{
     class: z.ZodEnum<{
         device: "device";
         agent: "agent";
+    }>;
+    type: z.ZodEnum<{
+        new: "new";
+        change: "change";
     }>;
 }, z.core.$strip>;
 export type RmmWebhookRequest = z.infer<typeof RmmWebhookRequestSchema>;
