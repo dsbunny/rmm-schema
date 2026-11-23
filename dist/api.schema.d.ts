@@ -324,6 +324,36 @@ export declare const GetDeviceResponseSchema: z.ZodObject<{
     next_token: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type GetDeviceResponse = z.infer<typeof GetDeviceResponseSchema>;
+export declare const PatchDeviceBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchDeviceRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchDeviceBody = z.infer<typeof PatchDeviceBodySchema>;
+/** @deprecated Use PatchDeviceBodySchema. */
 export declare const PatchDeviceRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -352,7 +382,8 @@ export declare const PatchDeviceRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchDeviceRequest = z.infer<typeof PatchDeviceRequestSchema>;
+/** @deprecated Use PatchDeviceBody. */
+export type PatchDeviceRequest = PatchDeviceBody;
 export declare const PatchDeviceResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceResponse">;
     device: z.ZodObject<{
@@ -476,6 +507,21 @@ export declare const GetDeviceStateResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetDeviceStateResponse = z.infer<typeof GetDeviceStateResponseSchema>;
+export declare const UpdateDeviceStateBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"UpdateDeviceStateRequest">;
+    device_state: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        uri: z.ZodNullable<z.ZodString>;
+        pull_interval: z.ZodNullable<z.ZodNumber>;
+        push_interval: z.ZodNullable<z.ZodNumber>;
+        min_backoff_interval: z.ZodNullable<z.ZodNumber>;
+        max_backoff_interval: z.ZodNullable<z.ZodNumber>;
+        agent_ids: z.ZodNullable<z.ZodArray<z.ZodString>>;
+        is_maintenance: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type UpdateDeviceStateBody = z.infer<typeof UpdateDeviceStateBodySchema>;
+/** @deprecated Use UpdateDeviceStateBodySchema. */
 export declare const UpdateDeviceStateRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateDeviceStateRequest">;
     device_state: z.ZodObject<{
@@ -489,7 +535,8 @@ export declare const UpdateDeviceStateRequestSchema: z.ZodObject<{
         is_maintenance: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type UpdateDeviceStateRequest = z.infer<typeof UpdateDeviceStateRequestSchema>;
+/** @deprecated Use UpdateDeviceStateBody. */
+export type UpdateDeviceStateRequest = UpdateDeviceStateBody;
 export declare const UpdateDeviceStateResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateDeviceStateResponse">;
     device_state: z.ZodObject<{
@@ -507,6 +554,36 @@ export declare const UpdateDeviceStateResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateDeviceStateResponse = z.infer<typeof UpdateDeviceStateResponseSchema>;
+export declare const PatchDeviceStateBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchDeviceStateRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchDeviceStateBody = z.infer<typeof PatchDeviceStateBodySchema>;
+/** @deprecated Use PatchDeviceStateBodySchema. */
 export declare const PatchDeviceStateRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceStateRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -535,7 +612,8 @@ export declare const PatchDeviceStateRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchDeviceStateRequest = z.infer<typeof PatchDeviceStateRequestSchema>;
+/** @deprecated Use PatchDeviceStateBody. */
+export type PatchDeviceStateRequest = PatchDeviceStateBody;
 export declare const PatchDeviceStateResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceStateResponse">;
     device_state: z.ZodObject<{
@@ -620,6 +698,67 @@ export declare const GetDeviceStatusResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetDeviceStatusResponse = z.infer<typeof GetDeviceStatusResponseSchema>;
+export declare const UpdateDeviceStatusBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"UpdateDeviceStatusRequest">;
+    device_status: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        uri: z.ZodNullable<z.ZodString>;
+        user_agent: z.ZodNullable<z.ZodString>;
+        device_memory: z.ZodNullable<z.ZodNumber>;
+        hardware_concurrency: z.ZodNullable<z.ZodNumber>;
+        vendor_webgl: z.ZodNullable<z.ZodString>;
+        renderer_webgl: z.ZodNullable<z.ZodString>;
+        screen_details: z.ZodNullable<z.ZodObject<{
+            '@type': z.ZodLiteral<"ScreenDetails">;
+            screens: z.ZodArray<z.ZodObject<{
+                '@type': z.ZodLiteral<"ScreenDetailed">;
+                label: z.ZodString;
+                left: z.ZodNumber;
+                top: z.ZodNumber;
+                width: z.ZodNumber;
+                height: z.ZodNumber;
+                devicePixelRatio: z.ZodNumber;
+                orientation: z.ZodObject<{
+                    '@type': z.ZodLiteral<"ScreenOrientation">;
+                    angle: z.ZodNumber;
+                    type: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        cool: z.ZodNullable<z.ZodObject<{
+            '@type': z.ZodLiteral<"CoolReport">;
+            eventHistory: z.ZodObject<{
+                '@type': z.ZodLiteral<"EventHistory">;
+                history_size: z.ZodNumber;
+                history_msgs_flushed: z.ZodNumber;
+                history: z.ZodArray<z.ZodObject<{
+                    '@type': z.ZodLiteral<"HistoryEntry">;
+                    index: z.ZodNumber;
+                    status: z.ZodEnum<{
+                        UP: "UP";
+                        DOWN: "DOWN";
+                    }>;
+                    time: z.ZodString;
+                    interval: z.ZodNumber;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            objectOutage: z.ZodObject<{
+                '@type': z.ZodLiteral<"ObjectOutage">;
+                status: z.ZodEnum<{
+                    UP: "UP";
+                    DOWN: "DOWN";
+                }>;
+                time: z.ZodString;
+                aot: z.ZodNumber;
+                naf: z.ZodNumber;
+            }, z.core.$strip>;
+        }, z.core.$strip>>;
+        has_error: z.ZodDefault<z.ZodBoolean>;
+        error_stack: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type UpdateDeviceStatusBody = z.infer<typeof UpdateDeviceStatusBodySchema>;
+/** @deprecated Use UpdateDeviceStatusBodySchema. */
 export declare const UpdateDeviceStatusRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateDeviceStatusRequest">;
     device_status: z.ZodObject<{
@@ -679,7 +818,8 @@ export declare const UpdateDeviceStatusRequestSchema: z.ZodObject<{
         error_stack: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type UpdateDeviceStatusRequest = z.infer<typeof UpdateDeviceStatusRequestSchema>;
+/** @deprecated Use UpdateDeviceStatusBody. */
+export type UpdateDeviceStatusRequest = UpdateDeviceStatusBody;
 export declare const UpdateDeviceStatusResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateDeviceStatusResponse">;
     device_status: z.ZodObject<{
@@ -743,6 +883,36 @@ export declare const UpdateDeviceStatusResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateDeviceStatusResponse = z.infer<typeof UpdateDeviceStatusResponseSchema>;
+export declare const PatchDeviceStatusBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchDeviceStatusRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchDeviceStatusBody = z.infer<typeof PatchDeviceStatusBodySchema>;
+/** @deprecated Use PatchDeviceStatusBodySchema. */
 export declare const PatchDeviceStatusRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceStatusRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -771,7 +941,8 @@ export declare const PatchDeviceStatusRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchDeviceStatusRequest = z.infer<typeof PatchDeviceStatusRequestSchema>;
+/** @deprecated Use PatchDeviceStatusBody. */
+export type PatchDeviceStatusRequest = PatchDeviceStatusBody;
 export declare const PatchDeviceStatusResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceStatusResponse">;
     device_status: z.ZodObject<{
@@ -835,6 +1006,16 @@ export declare const PatchDeviceStatusResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type PatchDeviceStatusResponse = z.infer<typeof PatchDeviceStatusResponseSchema>;
+export declare const CreateDeviceBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"CreateDeviceRequest">;
+    device_data: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        name: z.ZodString;
+        tags: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type CreateDeviceBody = z.infer<typeof CreateDeviceBodySchema>;
+/** @deprecated Use CreateDeviceBodySchema. */
 export declare const CreateDeviceRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceRequest">;
     device_data: z.ZodObject<{
@@ -843,7 +1024,8 @@ export declare const CreateDeviceRequestSchema: z.ZodObject<{
         tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type CreateDeviceRequest = z.infer<typeof CreateDeviceRequestSchema>;
+/** @deprecated Use CreateDeviceBody. */
+export type CreateDeviceRequest = CreateDeviceBody;
 export declare const CreateDeviceResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceResponse">;
     device_registration: z.ZodObject<{
@@ -854,6 +1036,16 @@ export declare const CreateDeviceResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type CreateDeviceResponse = z.infer<typeof CreateDeviceResponseSchema>;
+export declare const CreateDeviceAgentBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
+    agent_data: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        name: z.ZodString;
+        tags: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type CreateDeviceAgentBody = z.infer<typeof CreateDeviceAgentBodySchema>;
+/** @deprecated Use CreateDeviceAgentBodySchema. */
 export declare const CreateDeviceAgentRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
     agent_data: z.ZodObject<{
@@ -862,7 +1054,8 @@ export declare const CreateDeviceAgentRequestSchema: z.ZodObject<{
         tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type CreateDeviceAgentRequest = z.infer<typeof CreateDeviceAgentRequestSchema>;
+/** @deprecated Use CreateDeviceAgentBody. */
+export type CreateDeviceAgentRequest = CreateDeviceAgentBody;
 export declare const CreateDeviceAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceAgentResponse">;
     agent_registration: z.ZodObject<{
@@ -948,6 +1141,16 @@ export declare const GetAgentAvailabilityResponseSchema: z.ZodObject<{
     is_available: z.ZodBoolean;
 }, z.core.$strip>;
 export type GetAgentAvailabilityResponse = z.infer<typeof GetAgentAvailabilityResponseSchema>;
+export declare const UpdateAgentBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"UpdateAgentRequest">;
+    agent_data: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        name: z.ZodString;
+        tags: z.ZodArray<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type UpdateAgentBody = z.infer<typeof UpdateAgentBodySchema>;
+/** @deprecated Use UpdateAgentBodySchema. */
 export declare const UpdateAgentRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentRequest">;
     agent_data: z.ZodObject<{
@@ -956,10 +1159,11 @@ export declare const UpdateAgentRequestSchema: z.ZodObject<{
         tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type UpdateAgentRequest = z.infer<typeof UpdateAgentRequestSchema>;
+/** @deprecated Use UpdateAgentBody. */
+export type UpdateAgentRequest = UpdateAgentBody;
 export declare const UpdateAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -1007,6 +1211,36 @@ export declare const UpdateAgentResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateAgentResponse = z.infer<typeof UpdateAgentResponseSchema>;
+export declare const PatchAgentBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchAgentRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchAgentBody = z.infer<typeof PatchAgentBodySchema>;
+/** @deprecated Use PatchAgentBodySchema. */
 export declare const PatchAgentRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -1035,10 +1269,11 @@ export declare const PatchAgentRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchAgentRequest = z.infer<typeof PatchAgentRequestSchema>;
+/** @deprecated Use PatchAgentBody. */
+export type PatchAgentRequest = PatchAgentBody;
 export declare const PatchAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -1092,7 +1327,7 @@ export declare const GetAgentRequestSchema: z.ZodOptional<z.ZodObject<{
 export type GetAgentRequest = z.infer<typeof GetAgentRequestSchema>;
 export declare const GetAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -1140,6 +1375,20 @@ export declare const GetAgentResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetAgentResponse = z.infer<typeof GetAgentResponseSchema>;
+export declare const UpdateAgentStateBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"UpdateAgentStateRequest">;
+    agent_state: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        uri: z.ZodNullable<z.ZodString>;
+        pull_interval: z.ZodNullable<z.ZodNumber>;
+        push_interval: z.ZodNullable<z.ZodNumber>;
+        min_backoff_interval: z.ZodNullable<z.ZodNumber>;
+        max_backoff_interval: z.ZodNullable<z.ZodNumber>;
+        detail: z.ZodJSONSchema;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type UpdateAgentStateBody = z.infer<typeof UpdateAgentStateBodySchema>;
+/** @deprecated Use UpdateAgentStateBodySchema. */
 export declare const UpdateAgentStateRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentStateRequest">;
     agent_state: z.ZodObject<{
@@ -1152,7 +1401,8 @@ export declare const UpdateAgentStateRequestSchema: z.ZodObject<{
         detail: z.ZodJSONSchema;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type UpdateAgentStateRequest = z.infer<typeof UpdateAgentStateRequestSchema>;
+/** @deprecated Use UpdateAgentStateBody. */
+export type UpdateAgentStateRequest = UpdateAgentStateBody;
 export declare const UpdateAgentStateResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentStateResponse">;
     agent_state: z.ZodObject<{
@@ -1169,6 +1419,36 @@ export declare const UpdateAgentStateResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateAgentStateResponse = z.infer<typeof UpdateAgentStateResponseSchema>;
+export declare const PatchAgentStateBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchAgentStateRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchAgentStateBody = z.infer<typeof PatchAgentStateBodySchema>;
+/** @deprecated Use PatchAgentStateBodySchema. */
 export declare const PatchAgentStateRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentStateRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -1197,7 +1477,8 @@ export declare const PatchAgentStateRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchAgentStateRequest = z.infer<typeof PatchAgentStateRequestSchema>;
+/** @deprecated Use PatchAgentStateBody. */
+export type PatchAgentStateRequest = PatchAgentStateBody;
 export declare const PatchAgentStateResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentStateResponse">;
     agent_state: z.ZodObject<{
@@ -1252,6 +1533,18 @@ export declare const GetAgentStatusResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetAgentStatusResponse = z.infer<typeof GetAgentStatusResponseSchema>;
+export declare const UpdateAgentStatusBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"UpdateAgentStatusRequest">;
+    agent_status: z.ZodObject<{
+        '@type': z.ZodDefault<z.ZodString>;
+        uri: z.ZodNullable<z.ZodString>;
+        detail: z.ZodJSONSchema;
+        has_error: z.ZodDefault<z.ZodBoolean>;
+        error_stack: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type UpdateAgentStatusBody = z.infer<typeof UpdateAgentStatusBodySchema>;
+/** @deprecated Use UpdateAgentStatusBodySchema. */
 export declare const UpdateAgentStatusRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentStatusRequest">;
     agent_status: z.ZodObject<{
@@ -1262,7 +1555,8 @@ export declare const UpdateAgentStatusRequestSchema: z.ZodObject<{
         error_stack: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
-export type UpdateAgentStatusRequest = z.infer<typeof UpdateAgentStatusRequestSchema>;
+/** @deprecated Use UpdateAgentStatusBody. */
+export type UpdateAgentStatusRequest = UpdateAgentStatusBody;
 export declare const UpdateAgentStatusResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentStatusResponse">;
     agent_status: z.ZodObject<{
@@ -1277,6 +1571,36 @@ export declare const UpdateAgentStatusResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateAgentStatusResponse = z.infer<typeof UpdateAgentStatusResponseSchema>;
+export declare const PatchAgentStatusBodySchema: z.ZodObject<{
+    '@type': z.ZodLiteral<"PatchAgentStatusRequest">;
+    patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"add">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"remove">;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"replace">;
+        value: z.ZodAny;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"move">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"copy">;
+        from: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        path: z.ZodString;
+        op: z.ZodLiteral<"test">;
+        value: z.ZodAny;
+        not: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>], "op">>;
+}, z.core.$strip>;
+export type PatchAgentStatusBody = z.infer<typeof PatchAgentStatusBodySchema>;
+/** @deprecated Use PatchAgentStatusBodySchema. */
 export declare const PatchAgentStatusRequestSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentStatusRequest">;
     patch_operations: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -1305,7 +1629,8 @@ export declare const PatchAgentStatusRequestSchema: z.ZodObject<{
         not: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>], "op">>;
 }, z.core.$strip>;
-export type PatchAgentStatusRequest = z.infer<typeof PatchAgentStatusRequestSchema>;
+/** @deprecated Use PatchAgentStatusBody. */
+export type PatchAgentStatusRequest = PatchAgentStatusBody;
 export declare const PatchAgentStatusResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentStatusResponse">;
     agent_status: z.ZodObject<{
@@ -2323,7 +2648,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     is_available: z.ZodBoolean;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -2371,7 +2696,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -2419,7 +2744,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"GetAgentResponse">;
-    agent_data: z.ZodObject<{
+    agent: z.ZodObject<{
         name: z.ZodString;
         tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -2551,4 +2876,75 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     timestamp: z.ZodISODateTime;
 }, z.core.$strip>]>;
 export type RmmResponse = z.infer<typeof RmmResponseSchema>;
+export declare const AgentIdParamsSchema: z.ZodObject<{
+    agentId: z.ZodString;
+}, z.core.$strip>;
+export type AgentIdParams = z.infer<typeof AgentIdParamsSchema>;
+export declare const DeviceIdParamsSchema: z.ZodObject<{
+    deviceId: z.ZodString;
+}, z.core.$strip>;
+export type DeviceIdParams = z.infer<typeof DeviceIdParamsSchema>;
+export declare const ListAgentsQuerySchema: z.ZodObject<{
+    max_results: z.ZodOptional<z.ZodString>;
+    next_token: z.ZodOptional<z.ZodString>;
+    sort_by: z.ZodOptional<z.ZodString>;
+    sort_dir: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    q: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    uri: z.ZodOptional<z.ZodString>;
+    status: z.ZodOptional<z.ZodString>;
+    projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>;
+export type ListAgentsQuery = z.infer<typeof ListAgentsQuerySchema>;
+export declare const GetAgentQuerySchema: z.ZodObject<{
+    projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>;
+export type GetAgentQuery = z.infer<typeof GetAgentQuerySchema>;
+export declare const GetAgentSuggestionsQuerySchema: z.ZodObject<{
+    q: z.ZodString;
+    uri: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type GetAgentSuggestionsQuery = z.infer<typeof GetAgentSuggestionsQuerySchema>;
+export declare const GetAgentAvailabilityQuerySchema: z.ZodObject<{
+    name: z.ZodString;
+    uri: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type GetAgentAvailabilityQuery = z.infer<typeof GetAgentAvailabilityQuerySchema>;
+export declare const ListDevicesQuerySchema: z.ZodObject<{
+    max_results: z.ZodOptional<z.ZodString>;
+    next_token: z.ZodOptional<z.ZodString>;
+    sort_by: z.ZodOptional<z.ZodString>;
+    sort_dir: z.ZodOptional<z.ZodString>;
+    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    deviceId: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    q: z.ZodOptional<z.ZodString>;
+    tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    status: z.ZodOptional<z.ZodString>;
+    projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
+}, z.core.$strip>;
+export type ListDevicesQuery = z.infer<typeof ListDevicesQuerySchema>;
+export declare const GetDeviceQuerySchema: z.ZodObject<{
+    projection: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    max_results: z.ZodOptional<z.ZodString>;
+    next_token: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type GetDeviceQuery = z.infer<typeof GetDeviceQuerySchema>;
+export declare const GetDeviceSuggestionsQuerySchema: z.ZodObject<{
+    q: z.ZodString;
+}, z.core.$strip>;
+export type GetDeviceSuggestionsQuery = z.infer<typeof GetDeviceSuggestionsQuerySchema>;
+export declare const GetDeviceAvailabilityQuerySchema: z.ZodObject<{
+    name: z.ZodString;
+}, z.core.$strip>;
+export type GetDeviceAvailabilityQuery = z.infer<typeof GetDeviceAvailabilityQuerySchema>;
+export declare const DesiredStateEventsQuerySchema: z.ZodObject<{
+    token: z.ZodString;
+}, z.core.$strip>;
+export type DesiredStateEventsQuery = z.infer<typeof DesiredStateEventsQuerySchema>;
+export declare const RmmPingResponseSchema: z.ZodObject<{
+    ping: z.ZodLiteral<"pong">;
+    timestamp: z.ZodISODateTime;
+}, z.core.$strip>;
+export type RmmPingResponse = z.infer<typeof RmmPingResponseSchema>;
 //# sourceMappingURL=api.schema.d.ts.map
