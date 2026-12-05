@@ -10,7 +10,8 @@ export type AgentRegistration = z.infer<typeof AgentRegistrationSchema>;
 export declare const AgentBaseSchema: z.ZodObject<{
     '@type': z.ZodDefault<z.ZodString>;
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
+    user_tags: z.ZodArray<z.ZodString>;
+    system_tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type AgentBase = z.infer<typeof AgentBaseSchema>;
 export declare const AgentMetadataSchema: z.ZodObject<{
@@ -22,6 +23,7 @@ export declare const AgentMetadataSchema: z.ZodObject<{
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
     is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type AgentMetadata = z.infer<typeof AgentMetadataSchema>;
 export declare const AgentStateMetadataSchema: z.ZodObject<{
@@ -82,7 +84,8 @@ export declare const AgentStatusSchema: z.ZodObject<{
 export type AgentStatus = z.infer<typeof AgentStatusSchema>;
 export declare const AgentSchema: z.ZodObject<{
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
+    user_tags: z.ZodArray<z.ZodString>;
+    system_tags: z.ZodArray<z.ZodString>;
     tenant_id: z.ZodString;
     device_id: z.ZodUUID;
     agent_id: z.ZodUUID;
@@ -90,6 +93,7 @@ export declare const AgentSchema: z.ZodObject<{
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
     is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
     '@type': z.ZodDefault<z.ZodString>;
     desired_state: z.ZodNullable<z.ZodObject<{
         uri: z.ZodNullable<z.ZodString>;

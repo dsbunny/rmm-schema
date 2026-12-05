@@ -7,7 +7,6 @@ export declare const ListDevicesResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListDevicesResponse">;
     devices: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -16,6 +15,7 @@ export declare const ListDevicesResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -105,7 +105,8 @@ export declare const ListDevicesResponseSchema: z.ZodObject<{
     }, z.core.$strip>>;
     agents: z.ZodOptional<z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -113,6 +114,7 @@ export declare const ListDevicesResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -179,7 +181,6 @@ export declare const GetDeviceResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetDeviceResponse">;
     device: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -188,6 +189,7 @@ export declare const GetDeviceResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -277,7 +279,8 @@ export declare const GetDeviceResponseSchema: z.ZodObject<{
     }, z.core.$strip>;
     agents: z.ZodOptional<z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -285,6 +288,7 @@ export declare const GetDeviceResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -388,7 +392,6 @@ export declare const PatchDeviceResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceResponse">;
     device: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -397,6 +400,7 @@ export declare const PatchDeviceResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -1011,7 +1015,8 @@ export declare const CreateDeviceBodySchema: z.ZodObject<{
     device_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type CreateDeviceBody = z.infer<typeof CreateDeviceBodySchema>;
@@ -1021,7 +1026,8 @@ export declare const CreateDeviceRequestSchema: z.ZodObject<{
     device_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 /** @deprecated Use CreateDeviceBody. */
@@ -1041,7 +1047,8 @@ export declare const CreateDeviceAgentBodySchema: z.ZodObject<{
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type CreateDeviceAgentBody = z.infer<typeof CreateDeviceAgentBodySchema>;
@@ -1051,7 +1058,8 @@ export declare const CreateDeviceAgentRequestSchema: z.ZodObject<{
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 /** @deprecated Use CreateDeviceAgentBody. */
@@ -1075,7 +1083,8 @@ export declare const ListAgentsResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"ListAgentsResponse">;
     agents: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -1083,6 +1092,7 @@ export declare const ListAgentsResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -1146,7 +1156,8 @@ export declare const UpdateAgentBodySchema: z.ZodObject<{
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateAgentBody = z.infer<typeof UpdateAgentBodySchema>;
@@ -1156,7 +1167,8 @@ export declare const UpdateAgentRequestSchema: z.ZodObject<{
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 /** @deprecated Use UpdateAgentBody. */
@@ -1165,7 +1177,8 @@ export declare const UpdateAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -1173,6 +1186,7 @@ export declare const UpdateAgentResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -1275,7 +1289,8 @@ export declare const PatchAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -1283,6 +1298,7 @@ export declare const PatchAgentResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -1329,7 +1345,8 @@ export declare const GetAgentResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"GetAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -1337,6 +1354,7 @@ export declare const GetAgentResponseSchema: z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -1813,14 +1831,16 @@ export declare const RmmRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z.ZodO
     device_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"ListAgentsRequest">;
@@ -1833,7 +1853,8 @@ export declare const RmmRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z.ZodO
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentRequest">;
@@ -1948,7 +1969,6 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"ListDevicesResponse">;
     devices: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -1957,6 +1977,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2046,7 +2067,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     }, z.core.$strip>>;
     agents: z.ZodOptional<z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2054,6 +2076,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2102,7 +2125,6 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetDeviceResponse">;
     device: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -2111,6 +2133,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2200,7 +2223,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     }, z.core.$strip>;
     agents: z.ZodOptional<z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2208,6 +2232,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2249,7 +2274,6 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"PatchDeviceResponse">;
     device: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
         user_tags: z.ZodArray<z.ZodString>;
         system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
@@ -2258,6 +2282,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2594,7 +2619,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"ListAgentsResponse">;
     agents: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2602,6 +2628,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2650,7 +2677,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"UpdateAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2658,6 +2686,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2698,7 +2727,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"PatchAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2706,6 +2736,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;
@@ -2746,7 +2777,8 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"GetAgentResponse">;
     agent: z.ZodObject<{
         name: z.ZodString;
-        tags: z.ZodArray<z.ZodString>;
+        user_tags: z.ZodArray<z.ZodString>;
+        system_tags: z.ZodArray<z.ZodString>;
         tenant_id: z.ZodString;
         device_id: z.ZodUUID;
         agent_id: z.ZodUUID;
@@ -2754,6 +2786,7 @@ export declare const RmmResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
         modify_timestamp: z.ZodISODateTime;
         is_deleted: z.ZodDefault<z.ZodBoolean>;
         is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+        tags: z.ZodArray<z.ZodString>;
         '@type': z.ZodDefault<z.ZodString>;
         desired_state: z.ZodNullable<z.ZodObject<{
             uri: z.ZodNullable<z.ZodString>;

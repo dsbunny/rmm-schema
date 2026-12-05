@@ -9,7 +9,6 @@ export type DeviceRegistration = z.infer<typeof DeviceRegistrationSchema>;
 export declare const DeviceBaseSchema: z.ZodObject<{
     '@type': z.ZodDefault<z.ZodString>;
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
     user_tags: z.ZodArray<z.ZodString>;
     system_tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
@@ -22,6 +21,7 @@ export declare const DeviceMetadataSchema: z.ZodObject<{
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
     is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type DeviceMetadata = z.infer<typeof DeviceMetadataSchema>;
 export declare const DeviceStateMetadataSchema: z.ZodObject<{
@@ -182,7 +182,6 @@ export declare const DeviceStatusSchema: z.ZodObject<{
 export type DeviceStatus = z.infer<typeof DeviceStatusSchema>;
 export declare const DeviceSchema: z.ZodObject<{
     name: z.ZodString;
-    tags: z.ZodArray<z.ZodString>;
     user_tags: z.ZodArray<z.ZodString>;
     system_tags: z.ZodArray<z.ZodString>;
     tenant_id: z.ZodString;
@@ -191,6 +190,7 @@ export declare const DeviceSchema: z.ZodObject<{
     modify_timestamp: z.ZodISODateTime;
     is_deleted: z.ZodDefault<z.ZodBoolean>;
     is_in_desired_state: z.ZodDefault<z.ZodBoolean>;
+    tags: z.ZodArray<z.ZodString>;
     '@type': z.ZodDefault<z.ZodString>;
     desired_state: z.ZodNullable<z.ZodObject<{
         uri: z.ZodNullable<z.ZodString>;

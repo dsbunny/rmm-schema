@@ -22,8 +22,6 @@ export const DeviceBaseSchema = z.object({
         .describe('Type of the base device object'),
     name: z.string()
         .describe('The name of the device'),
-    tags: z.array(z.string()).max(64)
-        .describe('The tags of the device'),
     user_tags: z.array(z.string()).max(64)
         .describe('The user tags of the device'),
     system_tags: z.array(z.string()).max(64)
@@ -47,6 +45,8 @@ export const DeviceMetadataSchema = z.object({
         .describe('The flag of the device deletion'),
     is_in_desired_state: z.boolean().default(false)
         .describe('The flag indicating if the device is in the desired state'),
+    tags: z.array(z.string()).max(64)
+        .describe('The tags of the device'),
 }).register(dsbunnyRegistry, {
     id: 'DeviceMetadataSchema',
     description: 'The metadata of the device',

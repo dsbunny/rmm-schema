@@ -26,8 +26,10 @@ export const AgentBaseSchema = z.object({
 		.describe('Type of the base agent object'),
 	name: z.string()
 		.describe('The name of the agent'),
-	tags: z.array(z.string()).max(64)
-		.describe('The tags of the agent'),
+	user_tags: z.array(z.string()).max(64)
+		.describe('The user tags of the agent'),
+	system_tags: z.array(z.string()).max(64)
+		.describe('The system tags of the agent'),
 }).register(dsbunnyRegistry, {
 	id: 'AgentBaseSchema',
 	description: 'Base information of the agent',
@@ -51,6 +53,8 @@ export const AgentMetadataSchema = z.object({
 		.describe('The flag of the agent deletion'),
 	is_in_desired_state: z.boolean().default(false)
 		.describe('The flag indicating if the agent is in the desired state'),
+	tags: z.array(z.string()).max(64)
+		.describe('The tags of the agent'),
 }).register(dsbunnyRegistry, {
 	id: 'AgentMetadataSchema',
 	description: 'The metadata of the agent',

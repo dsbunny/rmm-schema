@@ -261,7 +261,7 @@ export type PatchDeviceStatusResponse = z.infer<typeof PatchDeviceStatusResponse
 export const CreateDeviceBodySchema = z.object({
 	'@type': z.literal('CreateDeviceRequest')
 		.describe('Type of the create device request object'),
-	device_data: DeviceBaseSchema.omit({ user_tags: true, system_tags: true }),
+	device_data: DeviceBaseSchema,
 }).register(dsbunnyRegistry, {
 	id: 'CreateDeviceRequestSchema',
 	description: 'Create device request schema',
