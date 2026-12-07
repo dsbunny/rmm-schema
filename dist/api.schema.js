@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
@@ -84,8 +91,6 @@ export const PatchDeviceBodySchema = z.object({
     id: 'PatchDeviceRequestSchema',
     description: 'Device patch request schema',
 });
-/** @deprecated Use PatchDeviceBodySchema. */
-export const PatchDeviceRequestSchema = PatchDeviceBodySchema;
 export const PatchDeviceResponseSchema = z.object({
     '@type': z.literal('PatchDeviceResponse')
         .describe('Type of the patch device response object'),
@@ -117,8 +122,6 @@ export const UpdateDeviceStateBodySchema = z.object({
     id: 'UpdateDeviceStateRequestSchema',
     description: 'Device state request schema',
 });
-/** @deprecated Use UpdateDeviceStateBodySchema. */
-export const UpdateDeviceStateRequestSchema = UpdateDeviceStateBodySchema;
 export const UpdateDeviceStateResponseSchema = z.object({
     '@type': z.literal('UpdateDeviceStateResponse')
         .describe('Type of the update device state response object'),
@@ -135,8 +138,6 @@ export const PatchDeviceStateBodySchema = z.object({
     id: 'PatchDeviceStateRequestSchema',
     description: 'Device state patch request schema',
 });
-/** @deprecated Use PatchDeviceStateBodySchema. */
-export const PatchDeviceStateRequestSchema = PatchDeviceStateBodySchema;
 export const PatchDeviceStateResponseSchema = z.object({
     '@type': z.literal('PatchDeviceStateResponse')
         .describe('Type of the patch device state response object'),
@@ -168,8 +169,6 @@ export const UpdateDeviceStatusBodySchema = z.object({
     id: 'UpdateDeviceStatusRequestSchema',
     description: 'Device status request schema',
 });
-/** @deprecated Use UpdateDeviceStatusBodySchema. */
-export const UpdateDeviceStatusRequestSchema = UpdateDeviceStatusBodySchema;
 export const UpdateDeviceStatusResponseSchema = z.object({
     '@type': z.literal('UpdateDeviceStatusResponse')
         .describe('Type of the update device status response object'),
@@ -186,8 +185,6 @@ export const PatchDeviceStatusBodySchema = z.object({
     id: 'PatchDeviceStatusRequestSchema',
     description: 'Device status patch request schema',
 });
-/** @deprecated Use PatchDeviceStatusBodySchema. */
-export const PatchDeviceStatusRequestSchema = PatchDeviceStatusBodySchema;
 export const PatchDeviceStatusResponseSchema = z.object({
     '@type': z.literal('PatchDeviceStatusResponse')
         .describe('Type of the patch device status response object'),
@@ -204,8 +201,6 @@ export const CreateDeviceBodySchema = z.object({
     id: 'CreateDeviceRequestSchema',
     description: 'Create device request schema',
 });
-/** @deprecated Use CreateDeviceBodySchema. */
-export const CreateDeviceRequestSchema = CreateDeviceBodySchema;
 export const CreateDeviceResponseSchema = z.object({
     '@type': z.literal('CreateDeviceResponse')
         .describe('Type of the create device response object'),
@@ -222,8 +217,6 @@ export const CreateDeviceAgentBodySchema = z.object({
     id: 'CreateDeviceAgentRequestSchema',
     description: 'Create device agent request schema',
 });
-/** @deprecated Use CreateDeviceAgentBodySchema. */
-export const CreateDeviceAgentRequestSchema = CreateDeviceAgentBodySchema;
 export const CreateDeviceAgentResponseSchema = z.object({
     '@type': z.literal('CreateDeviceAgentResponse')
         .describe('Type of the create device agent response object'),
@@ -292,8 +285,6 @@ export const UpdateAgentBodySchema = z.object({
     id: 'UpdateAgentRequestSchema',
     description: 'Agent update request schema',
 });
-/** @deprecated Use UpdateAgentBodySchema. */
-export const UpdateAgentRequestSchema = UpdateAgentBodySchema;
 export const UpdateAgentResponseSchema = z.object({
     '@type': z.literal('UpdateAgentResponse')
         .describe('Type of the update agent response object'),
@@ -310,8 +301,6 @@ export const PatchAgentBodySchema = z.object({
     id: 'PatchAgentRequestSchema',
     description: 'Agent patch request schema',
 });
-/** @deprecated Use PatchAgentBodySchema. */
-export const PatchAgentRequestSchema = PatchAgentBodySchema;
 export const PatchAgentResponseSchema = z.object({
     '@type': z.literal('PatchAgentResponse')
         .describe('Type of the patch agent response object'),
@@ -343,8 +332,6 @@ export const UpdateAgentStateBodySchema = z.object({
     id: 'UpdateAgentStateRequestSchema',
     description: 'Agent state request schema',
 });
-/** @deprecated Use UpdateAgentStateBodySchema. */
-export const UpdateAgentStateRequestSchema = UpdateAgentStateBodySchema;
 export const UpdateAgentStateResponseSchema = z.object({
     '@type': z.literal('UpdateAgentStateResponse')
         .describe('Type of the update agent state response object'),
@@ -361,8 +348,6 @@ export const PatchAgentStateBodySchema = z.object({
     id: 'PatchAgentStateRequestSchema',
     description: 'Agent state patch request schema',
 });
-/** @deprecated Use PatchAgentStateBodySchema. */
-export const PatchAgentStateRequestSchema = PatchAgentStateBodySchema;
 export const PatchAgentStateResponseSchema = z.object({
     '@type': z.literal('PatchAgentStateResponse')
         .describe('Type of the patch agent state response object'),
@@ -409,8 +394,6 @@ export const UpdateAgentStatusBodySchema = z.object({
     id: 'UpdateAgentStatusRequestSchema',
     description: 'Agent status request schema',
 });
-/** @deprecated Use UpdateAgentStatusBodySchema. */
-export const UpdateAgentStatusRequestSchema = UpdateAgentStatusBodySchema;
 export const UpdateAgentStatusResponseSchema = z.object({
     '@type': z.literal('UpdateAgentStatusResponse')
         .describe('Type of the update agent status response object'),
@@ -427,8 +410,6 @@ export const PatchAgentStatusBodySchema = z.object({
     id: 'PatchAgentStatusRequestSchema',
     description: 'Agent status patch request schema',
 });
-/** @deprecated Use PatchAgentStatusBodySchema. */
-export const PatchAgentStatusRequestSchema = PatchAgentStatusBodySchema;
 export const PatchAgentStatusResponseSchema = z.object({
     '@type': z.literal('PatchAgentStatusResponse')
         .describe('Type of the patch agent status response object'),
@@ -501,11 +482,15 @@ export const RmmResponseSchema = z.union([
     description: 'RMM response schema',
 });
 // #endregion
-export const AgentIdParamsSchema = z.object({ agentId: z.string() }).register(dsbunnyRegistry, {
+export const AgentIdParamsSchema = z.object({
+    agent_id: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'AgentIdParamsSchema',
     description: 'AgentIdParams schema',
 });
-export const DeviceIdParamsSchema = z.object({ deviceId: z.string() }).register(dsbunnyRegistry, {
+export const DeviceIdParamsSchema = z.object({
+    device_id: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'DeviceIdParamsSchema',
     description: 'DeviceIdParams schema',
 });
@@ -515,21 +500,33 @@ export const ListAgentsQuerySchema = z.object({
     sort_by: z.string().optional(),
     sort_dir: z.string().optional(),
 }).extend({
-    id: z.array(z.string()).optional(), q: z.string().optional(), tags: z.array(z.string()).optional(),
-    uri: z.string().optional(), status: z.string().optional(), projection: z.array(z.string()).optional(),
+    id: z.array(z.string()).optional(),
+    q: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    uri: z.string().optional(),
+    status: z.string().optional(),
+    projection: z.array(z.string()).optional(),
 }).register(dsbunnyRegistry, {
     id: 'ListAgentsQuerySchema',
     description: 'ListAgentsQuery schema',
 });
-export const GetAgentQuerySchema = z.object({ projection: z.array(z.string()).optional() }).register(dsbunnyRegistry, {
+export const GetAgentQuerySchema = z.object({
+    projection: z.array(z.string()).optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAgentQuerySchema',
     description: 'GetAgentQuery schema',
 });
-export const GetAgentSuggestionsQuerySchema = z.object({ q: z.string(), uri: z.string().optional() }).register(dsbunnyRegistry, {
+export const GetAgentSuggestionsQuerySchema = z.object({
+    q: z.string(),
+    uri: z.string().optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAgentSuggestionsQuerySchema',
     description: 'GetAgentSuggestionsQuery schema',
 });
-export const GetAgentAvailabilityQuerySchema = z.object({ name: z.string(), uri: z.string().optional() }).register(dsbunnyRegistry, {
+export const GetAgentAvailabilityQuerySchema = z.object({
+    name: z.string(),
+    uri: z.string().optional(),
+}).register(dsbunnyRegistry, {
     id: 'GetAgentAvailabilityQuerySchema',
     description: 'GetAgentAvailabilityQuery schema',
 });
@@ -539,8 +536,11 @@ export const ListDevicesQuerySchema = z.object({
     sort_by: z.string().optional(),
     sort_dir: z.string().optional(),
 }).extend({
-    id: z.array(z.string()).optional(), deviceId: z.array(z.string()).optional(), q: z.string().optional(),
-    tags: z.array(z.string()).optional(), status: z.string().optional(), projection: z.array(z.string()).optional(),
+    device_id: z.array(z.string()).optional(),
+    q: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    status: z.string().optional(),
+    projection: z.array(z.string()).optional(),
 }).register(dsbunnyRegistry, {
     id: 'ListDevicesQuerySchema',
     description: 'ListDevicesQuery schema',
@@ -553,19 +553,28 @@ export const GetDeviceQuerySchema = z.object({
     id: 'GetDeviceQuerySchema',
     description: 'GetDeviceQuery schema',
 });
-export const GetDeviceSuggestionsQuerySchema = z.object({ q: z.string() }).register(dsbunnyRegistry, {
+export const GetDeviceSuggestionsQuerySchema = z.object({
+    q: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'GetDeviceSuggestionsQuerySchema',
     description: 'GetDeviceSuggestionsQuery schema',
 });
-export const GetDeviceAvailabilityQuerySchema = z.object({ name: z.string() }).register(dsbunnyRegistry, {
+export const GetDeviceAvailabilityQuerySchema = z.object({
+    name: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'GetDeviceAvailabilityQuerySchema',
     description: 'GetDeviceAvailabilityQuery schema',
 });
-export const DesiredStateEventsQuerySchema = z.object({ token: z.string() }).register(dsbunnyRegistry, {
+export const DesiredStateEventsQuerySchema = z.object({
+    token: z.string(),
+}).register(dsbunnyRegistry, {
     id: 'DesiredStateEventsQuerySchema',
     description: 'DesiredStateEventsQuery schema',
 });
-export const RmmPingResponseSchema = z.object({ ping: z.literal('pong'), timestamp: z.iso.datetime() }).register(dsbunnyRegistry, {
+export const RmmPingResponseSchema = z.object({
+    ping: z.literal('pong'),
+    timestamp: z.iso.datetime()
+}).register(dsbunnyRegistry, {
     id: 'RmmPingResponseSchema',
     description: 'RMM ping response schema',
 });

@@ -1,4 +1,10 @@
 # Changelog
+## v11.0.20
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Replace `tags` with `user_tags` and `system_tags` for registration.
+- Correct `agent` CRUD responses to return `agent` not `agent_data` which implies `AgentBaseSchema` not `AgentSchema`.
+
 ## v10.0.19
 - Add `@type` fields to all schemas to enable discovery.
 - Rename `*RequestSchema` to `*BodySchema` to add `*QuerySchema` and `*ParamsSchema`.
