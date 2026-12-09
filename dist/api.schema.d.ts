@@ -861,6 +861,7 @@ export declare const CreateDeviceResponseSchema: z.ZodObject<{
 export type CreateDeviceResponse = z.infer<typeof CreateDeviceResponseSchema>;
 export declare const CreateDeviceAgentBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;
@@ -1508,6 +1509,7 @@ export declare const RmmRequestSchema: z.ZodUnion<readonly [z.ZodOptional<z.ZodO
     }, z.core.$strip>;
 }, z.core.$strip>, z.ZodObject<{
     '@type': z.ZodLiteral<"CreateDeviceAgentRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     agent_data: z.ZodObject<{
         '@type': z.ZodDefault<z.ZodString>;
         name: z.ZodString;

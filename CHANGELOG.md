@@ -1,4 +1,7 @@
 # Changelog
+## v11.1.21
+- Add optional `client_request_token` to the request for agent registration.
+
 ## v11.0.20
 - Convert query and path parameters to follow snake_case.
 - Remove deprecated schemas.

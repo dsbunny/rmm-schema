@@ -212,6 +212,8 @@ export const CreateDeviceResponseSchema = z.object({
 export const CreateDeviceAgentBodySchema = z.object({
     '@type': z.literal('CreateDeviceAgentRequest')
         .describe('Type of the create device agent request object'),
+    client_request_token: z.string().max(64).optional()
+        .describe('Client request token for short-term idempotency.'),
     agent_data: AgentBaseSchema,
 }).register(dsbunnyRegistry, {
     id: 'CreateDeviceAgentRequestSchema',
