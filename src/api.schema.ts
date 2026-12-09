@@ -32,15 +32,6 @@ import {
 } from './agent.schema.js';
 
 // #region Devices
-export const ListDevicesRequestSchema = z.object({
-	'@type': z.literal('ListDevicesRequest')
-		.describe('Type of the list devices request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListDevicesRequestSchema',
-	description: 'The request schema for listing devices',
-});
-export type ListDevicesRequest = z.infer<typeof ListDevicesRequestSchema>;
-
 export const ListDevicesResponseSchema = z.object({
 	'@type': z.literal('ListDevicesResponse')
 		.describe('Type of the list devices response object'),
@@ -52,15 +43,6 @@ export const ListDevicesResponseSchema = z.object({
 	description: 'The response schema for listing devices',
 });
 export type ListDevicesResponse = z.infer<typeof ListDevicesResponseSchema>;
-
-export const GetDeviceSuggestionsRequestSchema = z.object({
-	'@type': z.literal('GetDeviceSuggestionsRequest')
-		.describe('Type of the get device suggestions request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetDeviceSuggestionsRequestSchema',
-	description: 'The request schema for getting device suggestions',
-});
-export type GetDeviceSuggestionsRequest = z.infer<typeof GetDeviceSuggestionsRequestSchema>;
 
 export const GetDeviceSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetDeviceSuggestionsResponse').optional()
@@ -75,15 +57,6 @@ export const GetDeviceSuggestionsResponseSchema = z.object({
 });
 export type GetDeviceSuggestionsResponse = z.infer<typeof GetDeviceSuggestionsResponseSchema>;
 
-export const GetDeviceAvailabilityRequestSchema = z.object({
-	'@type': z.literal('GetDeviceAvailabilityRequest')
-		.describe('Type of the get device availability request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetDeviceAvailabilityRequestSchema',
-	description: 'Get device availability request schema',
-});
-export type GetDeviceAvailabilityRequest = z.infer<typeof GetDeviceAvailabilityRequestSchema>;
-
 export const GetDeviceAvailabilityResponseSchema = z.object({
 	'@type': z.literal('GetDeviceAvailabilityResponse')
 		.describe('Type of the get device availability response object'),
@@ -95,14 +68,6 @@ export const GetDeviceAvailabilityResponseSchema = z.object({
 });
 export type GetDeviceAvailabilityResponse = z.infer<typeof GetDeviceAvailabilityResponseSchema>;
 
-export const GetDeviceRequestSchema = z.object({
-	'@type': z.literal('GetDeviceRequest')
-		.describe('Type of the get device request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetDeviceRequestSchema',
-	description: 'Device retrieval request schema',
-});
-export type GetDeviceRequest = z.infer<typeof GetDeviceRequestSchema>;
 export const GetDeviceResponseSchema = z.object({
 	'@type': z.literal('GetDeviceResponse')
 		.describe('Type of the get device response object'),
@@ -116,13 +81,13 @@ export const GetDeviceResponseSchema = z.object({
 export type GetDeviceResponse = z.infer<typeof GetDeviceResponseSchema>;
 
 export const PatchDeviceBodySchema = z.object({
-	'@type': z.literal('PatchDeviceRequest')
+	'@type': z.literal('PatchDeviceBody')
 		.describe('Type of the patch device request object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50)
 		.describe('The list of JSON patch operations to apply to the device'),
 }).register(dsbunnyRegistry, {
-	id: 'PatchDeviceRequestSchema',
-	description: 'Device patch request schema',
+	id: 'PatchDeviceBodySchema',
+	description: 'Device patch body schema',
 });
 export type PatchDeviceBody = z.infer<typeof PatchDeviceBodySchema>;
 
@@ -136,15 +101,6 @@ export const PatchDeviceResponseSchema = z.object({
 });
 export type PatchDeviceResponse = z.infer<typeof PatchDeviceResponseSchema>;
 
-export const GetDeviceStateRequestSchema = z.object({
-	'@type': z.literal('GetDeviceStateRequest')
-		.describe('Type of the get device state request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetDeviceStateRequestSchema',
-	description: 'Device state retrieval request schema',
-});
-export type GetDeviceStateRequest = z.infer<typeof GetDeviceStateRequestSchema>;
-
 export const GetDeviceStateResponseSchema = z.object({
 	'@type': z.literal('GetDeviceStateResponse')
 		.describe('Type of the get device state response object'),
@@ -156,12 +112,12 @@ export const GetDeviceStateResponseSchema = z.object({
 export type GetDeviceStateResponse = z.infer<typeof GetDeviceStateResponseSchema>;
 
 export const UpdateDeviceStateBodySchema = z.object({
-	'@type': z.literal('UpdateDeviceStateRequest')
+	'@type': z.literal('UpdateDeviceStateBody')
 		.describe('Type of the update device state request object'),
 	device_state: DeviceStateBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'UpdateDeviceStateRequestSchema',
-	description: 'Device state request schema',
+	id: 'UpdateDeviceStateBodySchema',
+	description: 'Device state body schema',
 });
 export type UpdateDeviceStateBody = z.infer<typeof UpdateDeviceStateBodySchema>;
 
@@ -176,12 +132,12 @@ export const UpdateDeviceStateResponseSchema = z.object({
 export type UpdateDeviceStateResponse = z.infer<typeof UpdateDeviceStateResponseSchema>;
 
 export const PatchDeviceStateBodySchema = z.object({
-	'@type': z.literal('PatchDeviceStateRequest')
+	'@type': z.literal('PatchDeviceStateBody')
 		.describe('Type of the patch device state request object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchDeviceStateRequestSchema',
-	description: 'Device state patch request schema',
+	id: 'PatchDeviceStateBodySchema',
+	description: 'Device state patch body schema',
 });
 export type PatchDeviceStateBody = z.infer<typeof PatchDeviceStateBodySchema>;
 
@@ -195,15 +151,6 @@ export const PatchDeviceStateResponseSchema = z.object({
 });
 export type PatchDeviceStateResponse = z.infer<typeof PatchDeviceStateResponseSchema>;
 
-export const GetDeviceStatusRequestSchema = z.object({
-	'@type': z.literal('GetDeviceStatusRequest')
-		.describe('Type of the get device status request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetDeviceStatusRequestSchema',
-	description: 'Device status retrieval request schema',
-});
-export type GetDeviceStatusRequest = z.infer<typeof GetDeviceStatusRequestSchema>;
-
 export const GetDeviceStatusResponseSchema = z.object({
 	'@type': z.literal('GetDeviceStatusResponse')
 		.describe('Type of the get device status response object'),
@@ -215,12 +162,12 @@ export const GetDeviceStatusResponseSchema = z.object({
 export type GetDeviceStatusResponse = z.infer<typeof GetDeviceStatusResponseSchema>;
 
 export const UpdateDeviceStatusBodySchema = z.object({
-	'@type': z.literal('UpdateDeviceStatusRequest')
+	'@type': z.literal('UpdateDeviceStatusBody')
 		.describe('Type of the update device status request object'),
 	device_status: DeviceStatusBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'UpdateDeviceStatusRequestSchema',
-	description: 'Device status request schema',
+	id: 'UpdateDeviceStatusBodySchema',
+	description: 'Device status body schema',
 });
 export type UpdateDeviceStatusBody = z.infer<typeof UpdateDeviceStatusBodySchema>;
 
@@ -235,12 +182,12 @@ export const UpdateDeviceStatusResponseSchema = z.object({
 export type UpdateDeviceStatusResponse = z.infer<typeof UpdateDeviceStatusResponseSchema>;
 
 export const PatchDeviceStatusBodySchema = z.object({
-	'@type': z.literal('PatchDeviceStatusRequest')
+	'@type': z.literal('PatchDeviceStatusBody')
 		.describe('Type of the patch device status request object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchDeviceStatusRequestSchema',
-	description: 'Device status patch request schema',
+	id: 'PatchDeviceStatusBodySchema',
+	description: 'Device status patch body schema',
 });
 export type PatchDeviceStatusBody = z.infer<typeof PatchDeviceStatusBodySchema>;
 
@@ -255,12 +202,12 @@ export const PatchDeviceStatusResponseSchema = z.object({
 export type PatchDeviceStatusResponse = z.infer<typeof PatchDeviceStatusResponseSchema>;
 
 export const CreateDeviceBodySchema = z.object({
-	'@type': z.literal('CreateDeviceRequest')
+	'@type': z.literal('CreateDeviceBody')
 		.describe('Type of the create device request object'),
 	device_data: DeviceBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'CreateDeviceRequestSchema',
-	description: 'Create device request schema',
+	id: 'CreateDeviceBodySchema',
+	description: 'Create device body schema',
 });
 export type CreateDeviceBody = z.infer<typeof CreateDeviceBodySchema>;
 
@@ -275,14 +222,14 @@ export const CreateDeviceResponseSchema = z.object({
 export type CreateDeviceResponse = z.infer<typeof CreateDeviceResponseSchema>;
 
 export const CreateDeviceAgentBodySchema = z.object({
-	'@type': z.literal('CreateDeviceAgentRequest')
+	'@type': z.literal('CreateDeviceAgentBody')
 		.describe('Type of the create device agent request object'),
 	client_request_token: z.string().max(64).optional()
 		.describe('Client request token for short-term idempotency.'),
 	agent_data: AgentBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'CreateDeviceAgentRequestSchema',
-	description: 'Create device agent request schema',
+	id: 'CreateDeviceAgentBodySchema',
+	description: 'Create device agent body schema',
 });
 export type CreateDeviceAgentBody = z.infer<typeof CreateDeviceAgentBodySchema>;
 
@@ -298,15 +245,6 @@ export type CreateDeviceAgentResponse = z.infer<typeof CreateDeviceAgentResponse
 // #endregion
 
 // #region Agents
-export const ListAgentsRequestSchema = z.object({
-	'@type': z.literal('ListAgentsRequest')
-		.describe('Type of the list agents request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'ListAgentsRequestSchema',
-	description: 'Agent enumeration request schema',
-});
-export type ListAgentsRequest = z.infer<typeof ListAgentsRequestSchema>;
-
 export const ListAgentsResponseSchema = z.object({
 	'@type': z.literal('ListAgentsResponse')
 		.describe('Type of the list agents response object'),
@@ -317,15 +255,6 @@ export const ListAgentsResponseSchema = z.object({
 	description: 'Agent enumeration response schema',
 });
 export type ListAgentsResponse = z.infer<typeof ListAgentsResponseSchema>;
-
-export const GetAgentSuggestionsRequestSchema = z.object({
-	'@type': z.literal('GetAgentSuggestionsRequest')
-		.describe('Type of the get agent suggestions request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAgentSuggestionsRequestSchema',
-	description: 'Get agent suggestions request schema',
-});
-export type GetAgentSuggestionsRequest = z.infer<typeof GetAgentSuggestionsRequestSchema>;
 
 export const GetAgentSuggestionsResponseSchema = z.object({
 	'@type': z.literal('GetAgentSuggestionsResponse').optional()
@@ -340,15 +269,6 @@ export const GetAgentSuggestionsResponseSchema = z.object({
 });
 export type GetAgentSuggestionsResponse = z.infer<typeof GetAgentSuggestionsResponseSchema>;
 
-export const GetAgentAvailabilityRequestSchema = z.object({
-	'@type': z.literal('GetAgentAvailabilityRequest')
-		.describe('Type of the get agent availability request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAgentAvailabilityRequestSchema',
-	description: 'Get agent availability request schema',
-});
-export type GetAgentAvailabilityRequest = z.infer<typeof GetAgentAvailabilityRequestSchema>;
-
 export const GetAgentAvailabilityResponseSchema = z.object({
 	'@type': z.literal('GetAgentAvailabilityResponse').optional()
 		.describe('Type of the get agent availability response object'),
@@ -361,12 +281,12 @@ export const GetAgentAvailabilityResponseSchema = z.object({
 export type GetAgentAvailabilityResponse = z.infer<typeof GetAgentAvailabilityResponseSchema>;
 
 export const UpdateAgentBodySchema = z.object({
-	'@type': z.literal('UpdateAgentRequest')
-		.describe('Type of the update agent request object'),
+	'@type': z.literal('UpdateAgentBody')
+		.describe('Type of the update agent body object'),
 	agent_data: AgentBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'UpdateAgentRequestSchema',
-	description: 'Agent update request schema',
+	id: 'UpdateAgentBodySchema',
+	description: 'Agent update body schema',
 });
 export type UpdateAgentBody = z.infer<typeof UpdateAgentBodySchema>;
 
@@ -381,12 +301,12 @@ export const UpdateAgentResponseSchema = z.object({
 export type UpdateAgentResponse = z.infer<typeof UpdateAgentResponseSchema>;
 
 export const PatchAgentBodySchema = z.object({
-	'@type': z.literal('PatchAgentRequest')
-		.describe('Type of the patch agent request object'),
+	'@type': z.literal('PatchAgentBody')
+		.describe('Type of the patch agent body object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchAgentRequestSchema',
-	description: 'Agent patch request schema',
+	id: 'PatchAgentBodySchema',
+	description: 'Agent patch body schema',
 });
 export type PatchAgentBody = z.infer<typeof PatchAgentBodySchema>;
 
@@ -400,15 +320,6 @@ export const PatchAgentResponseSchema = z.object({
 });
 export type PatchAgentResponse = z.infer<typeof PatchAgentResponseSchema>;
 
-export const GetAgentRequestSchema = z.object({
-	'@type': z.literal('GetAgentRequest')
-		.describe('Type of the get agent request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAgentRequestSchema',
-	description: 'Agent retrieval request schema',
-});
-export type GetAgentRequest = z.infer<typeof GetAgentRequestSchema>;
-
 export const GetAgentResponseSchema = z.object({
 	'@type': z.literal('GetAgentResponse')
 		.describe('Type of the get agent response object'),
@@ -420,12 +331,12 @@ export const GetAgentResponseSchema = z.object({
 export type GetAgentResponse = z.infer<typeof GetAgentResponseSchema>;
 
 export const UpdateAgentStateBodySchema = z.object({
-	'@type': z.literal('UpdateAgentStateRequest')
-		.describe('Type of the update agent state request object'),
+	'@type': z.literal('UpdateAgentStateBody')
+		.describe('Type of the update agent state body object'),
 	agent_state: AgentStateBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'UpdateAgentStateRequestSchema',
-	description: 'Agent state request schema',
+	id: 'UpdateAgentStateBodySchema',
+	description: 'Agent state body schema',
 });
 export type UpdateAgentStateBody = z.infer<typeof UpdateAgentStateBodySchema>;
 
@@ -440,12 +351,12 @@ export const UpdateAgentStateResponseSchema = z.object({
 export type UpdateAgentStateResponse = z.infer<typeof UpdateAgentStateResponseSchema>;
 
 export const PatchAgentStateBodySchema = z.object({
-	'@type': z.literal('PatchAgentStateRequest')
-		.describe('Type of the patch agent state request object'),
+	'@type': z.literal('PatchAgentStateBody')
+		.describe('Type of the patch agent state body object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchAgentStateRequestSchema',
-	description: 'Agent state patch request schema',
+	id: 'PatchAgentStateBodySchema',
+	description: 'Agent state patch body schema',
 });
 export type PatchAgentStateBody = z.infer<typeof PatchAgentStateBodySchema>;
 
@@ -459,15 +370,6 @@ export const PatchAgentStateResponseSchema = z.object({
 });
 export type PatchAgentStateResponse = z.infer<typeof PatchAgentStateResponseSchema>;
 
-export const GetAgentStateRequestSchema = z.object({
-	'@type': z.literal('GetAgentStateRequest')
-		.describe('Type of the get agent state request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAgentStateRequestSchema',
-	description: 'Agent state retrieval request schema',
-});
-export type GetAgentStateRequest = z.infer<typeof GetAgentStateRequestSchema>;
-
 export const GetAgentStateResponseSchema = z.object({
 	'@type': z.literal('GetAgentStateResponse')
 		.describe('Type of the get agent state response object'),
@@ -477,15 +379,6 @@ export const GetAgentStateResponseSchema = z.object({
 	description: 'Agent state retrieval response schema',
 });
 export type GetAgentStateResponse = z.infer<typeof GetAgentStateResponseSchema>;
-
-export const GetAgentStatusRequestSchema = z.object({
-	'@type': z.literal('GetAgentStatusRequest')
-		.describe('Type of the get agent status request object'),
-}).optional().register(dsbunnyRegistry, {
-	id: 'GetAgentStatusRequestSchema',
-	description: 'Agent status retrieval request schema',
-});
-export type GetAgentStatusRequest = z.infer<typeof GetAgentStatusRequestSchema>;
 
 export const GetAgentStatusResponseSchema = z.object({
 	'@type': z.literal('GetAgentStatusResponse')
@@ -498,12 +391,12 @@ export const GetAgentStatusResponseSchema = z.object({
 export type GetAgentStatusResponse = z.infer<typeof GetAgentStatusResponseSchema>;
 
 export const UpdateAgentStatusBodySchema = z.object({
-	'@type': z.literal('UpdateAgentStatusRequest')
-		.describe('Type of the update agent status request object'),
+	'@type': z.literal('UpdateAgentStatusBody')
+		.describe('Type of the update agent status body object'),
 	agent_status: AgentStatusBaseSchema,
 }).register(dsbunnyRegistry, {
-	id: 'UpdateAgentStatusRequestSchema',
-	description: 'Agent status request schema',
+	id: 'UpdateAgentStatusBodySchema',
+	description: 'Agent status body schema',
 });
 export type UpdateAgentStatusBody = z.infer<typeof UpdateAgentStatusBodySchema>;
 
@@ -518,12 +411,12 @@ export const UpdateAgentStatusResponseSchema = z.object({
 export type UpdateAgentStatusResponse = z.infer<typeof UpdateAgentStatusResponseSchema>;
 
 export const PatchAgentStatusBodySchema = z.object({
-	'@type': z.literal('PatchAgentStatusRequest')
-		.describe('Type of the patch agent status request object'),
+	'@type': z.literal('PatchAgentStatusBody')
+		.describe('Type of the patch agent status body object'),
 	patch_operations: z.array(JsonPatchOperationSchema).max(50),
 }).register(dsbunnyRegistry, {
-	id: 'PatchAgentStatusRequestSchema',
-	description: 'Agent status patch request schema',
+	id: 'PatchAgentStatusBodySchema',
+	description: 'Agent status patch body schema',
 });
 export type PatchAgentStatusBody = z.infer<typeof PatchAgentStatusBodySchema>;
 
@@ -539,37 +432,25 @@ export type PatchAgentStatusResponse = z.infer<typeof PatchAgentStatusResponseSc
 // #endregion
 
 // #region API
-export const RmmRequestSchema = z.union([
-	ListDevicesRequestSchema,
-	GetDeviceSuggestionsRequestSchema,
-	GetDeviceAvailabilityRequestSchema,
-	GetDeviceRequestSchema,
-	PatchDeviceBodySchema,
-	GetDeviceStateRequestSchema,
-	UpdateDeviceStateBodySchema,
-	PatchDeviceStateBodySchema,
-	GetDeviceStatusRequestSchema,
-	UpdateDeviceStatusBodySchema,
-	PatchDeviceStatusBodySchema,
-	CreateDeviceBodySchema,
-	CreateDeviceAgentBodySchema,
-	ListAgentsRequestSchema,
-	GetAgentSuggestionsRequestSchema,
-	GetAgentAvailabilityRequestSchema,
+export const RmmBodySchema = z.union([
 	UpdateAgentBodySchema,
 	PatchAgentBodySchema,
-	GetAgentRequestSchema,
 	UpdateAgentStateBodySchema,
 	PatchAgentStateBodySchema,
-	GetAgentStateRequestSchema,
-	GetAgentStatusRequestSchema,
 	UpdateAgentStatusBodySchema,
 	PatchAgentStatusBodySchema,
+	CreateDeviceBodySchema,
+	CreateDeviceAgentBodySchema,
+	PatchDeviceBodySchema,
+	PatchDeviceStateBodySchema,
+	UpdateDeviceStateBodySchema,
+	UpdateDeviceStatusBodySchema,
+	PatchDeviceStatusBodySchema,
 ]).register(dsbunnyRegistry, {
-	id: 'RmmRequestSchema',
-	description: 'RMM request schema',
+	id: 'RmmBodySchema',
+	description: 'RMM body schema',
 });
-export type RmmRequest = z.infer<typeof RmmRequestSchema>;
+export type RmmBody = z.infer<typeof RmmBodySchema>;
 
 export const RmmResponseSchema = z.union([
 	ListDevicesResponseSchema,
